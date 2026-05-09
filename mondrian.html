@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Mondrian — Composition II in Red, Blue, and Yellow (1930)</title>
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.0/lib/p5.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      background: #555;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+  </style>
+</head>
+<body>
+<script>
+function setup() {
+  createCanvas(500, 500);
+  noLoop();
+}
+
+function draw() {
+  const lw = 12;
+  const v1 = 155;
+  const v2 = 430;
+  const h1 = 260;
+  const h2 = 440;
+
+  background(250, 248, 240);
+
+  noStroke();
+
+  fill(200, 35, 40);
+  rect(v1, 0, v2 - v1, h1);
+
+  fill(21, 73, 172);
+  rect(0, h1, v1, h2 - h1);
+
+  fill(250, 215, 0);
+  rect(v2, h1, width - v2, h2 - h1);
+
+  stroke(10);
+  strokeWeight(lw);
+
+  line(v1, 0, v1, height);
+  line(v2, 0, v2, height);
+  line(0, h1, width, h1);
+  line(0, h2, width, h2);
+
+  line(lw / 2, 0, lw / 2, height);
+  line(width - lw / 2, 0, width - lw / 2, height);
+  line(0, lw / 2, width, lw / 2);
+  line(0, height - lw / 2, width, height - lw / 2);
+}
+</script>
+</body>
+</html>
